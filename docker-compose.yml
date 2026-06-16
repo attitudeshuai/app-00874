@@ -1,0 +1,12 @@
+services:
+  extension-builder:
+    build:
+      context: ./frontend-admin
+      dockerfile: Dockerfile
+    container_name: vue3-extension-demo
+    ports:
+      - "8080:80"
+    volumes:
+      # Map the dist folder out so you can load it in Chrome
+      - ./frontend-admin/dist:/usr/share/nginx/html
+    restart: unless-stopped

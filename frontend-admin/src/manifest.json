@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Vue3 Element Plus Learning Extension",
+  "version": "1.0.0",
+  "description": "A demo extension for learning browser plugin development with Vue 3 and Element Plus.",
+  "permissions": [
+    "activeTab",
+    "tabs",
+    "scripting",
+    "storage"
+  ],
+  "action": {
+    "default_popup": "index.html",
+    "default_title": "Open Helper"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"]
+    }
+  ]
+}
